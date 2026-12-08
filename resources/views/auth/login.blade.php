@@ -3,43 +3,61 @@
 @section('title', 'Masuk — Koperasi Simpan Pinjam')
 
 @section('content')
-    <h2 class="text-lg font-semibold text-slate-900 mb-1">Masuk ke Akun Anda</h2>
-    <p class="text-xs text-slate-500 mb-5">Gunakan email dan kata sandi yang terdaftar.</p>
+    <div class="mb-6">
+        <h2 id="login-heading" class="text-xl font-semibold text-slate-900">Masuk ke akun Anda</h2>
+        <p class="mt-1 text-sm leading-6 text-slate-600">Masukkan email dan kata sandi yang terdaftar untuk melanjutkan.</p>
+    </div>
 
-    <form method="POST" action="{{ route('login.attempt') }}" class="space-y-4">
+    <form method="POST" action="{{ route('login.attempt') }}" aria-labelledby="login-heading" class="space-y-5">
         @csrf
 
-        <div>
-            <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Alamat Email</label>
-            <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus
-                   class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500">
+        <div class="space-y-2">
+            <label for="email" class="block text-sm font-medium text-slate-800">Alamat email</label>
+            <input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="username" autocapitalize="none" spellcheck="false" required
+                   placeholder="nama@contoh.com"
+                   class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-600/15">
         </div>
 
-        <div>
-            <label for="password" class="block text-sm font-medium text-slate-700 mb-1">Kata Sandi</label>
-            <input id="password" name="password" type="password" required
-                   class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500">
+        <div class="space-y-2">
+            <label for="password" class="block text-sm font-medium text-slate-800">Kata sandi</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required
+                   class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-900 focus:border-emerald-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-600/15">
         </div>
 
-        <div class="flex items-center justify-between text-xs">
-            <label class="inline-flex items-center gap-2 text-slate-600">
-                <input type="checkbox" name="remember" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+        <div class="flex flex-wrap items-center justify-between gap-3 text-sm">
+            <label class="inline-flex items-center gap-2 text-slate-700">
+                <input type="checkbox" name="remember" class="size-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
                 Ingat saya
             </label>
-            <a href="{{ route('register') }}" class="font-medium text-emerald-600 hover:text-emerald-700">
-                Daftar Anggota Baru
-            </a>
+            <p class="text-slate-600">
+                Belum punya akun?
+                <a href="{{ route('register') }}" class="font-semibold text-emerald-700 underline decoration-emerald-300 underline-offset-2 hover:text-emerald-800">
+                    Daftar anggota
+                </a>
+            </p>
         </div>
 
         <button type="submit"
-                class="w-full rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 text-sm transition">
+                class="w-full rounded-lg bg-emerald-700 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-600/25">
             Masuk
         </button>
     </form>
 
-    <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 space-y-1">
-        <div class="font-semibold text-slate-600">Akun Demo (kata sandi: <code class="bg-slate-100 px-1 rounded">password</code>):</div>
-        <div>Admin: <code class="bg-slate-100 px-1 rounded">admin@koperasi.test</code></div>
-        <div>Anggota: <code class="bg-slate-100 px-1 rounded">budi@koperasi.test</code> / <code class="bg-slate-100 px-1 rounded">siti@koperasi.test</code></div>
-    </div>
+    <aside aria-labelledby="demo-accounts-heading" class="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <h3 id="demo-accounts-heading" class="text-sm font-semibold text-slate-900">Ingin mencoba aplikasi?</h3>
+        <p class="mt-1 text-sm leading-5 text-slate-600">
+            Gunakan salah satu akun demo berikut. Kata sandi untuk semuanya:
+            <code class="whitespace-nowrap rounded bg-white px-1.5 py-0.5 font-semibold text-slate-800 ring-1 ring-slate-200">password</code>
+        </p>
+        <dl class="mt-4 space-y-3 text-sm">
+            <div class="flex flex-col gap-1 border-t border-slate-200 pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:border-0 sm:pt-0">
+                <dt class="font-medium text-slate-700">Pengurus</dt>
+                <dd><code class="break-all text-slate-600">admin@koperasi.test</code></dd>
+            </div>
+            <div class="flex flex-col gap-1 border-t border-slate-200 pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                <dt class="font-medium text-slate-700">Anggota</dt>
+                <dd><code class="break-all text-slate-600">budi@koperasi.test</code></dd>
+            </div>
+        </dl>
+    </aside>
 @endsection

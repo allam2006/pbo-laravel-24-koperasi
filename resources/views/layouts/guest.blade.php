@@ -10,17 +10,17 @@
         <script src="https://cdn.tailwindcss.com"></script>
     @endif
 </head>
-<body class="min-h-screen bg-slate-100 text-slate-800 antialiased flex flex-col justify-center py-10 px-4">
-    <div class="sm:mx-auto sm:w-full sm:max-w-md text-center mb-6">
-        <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-emerald-600 text-white font-bold text-xl shadow-sm">
-            K
-        </div>
-        <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900">Koperasi Simpan Pinjam</h1>
-        <p class="mt-1 text-sm text-slate-600">Sistem Manajemen Keuangan &amp; Pinjaman Anggota</p>
-    </div>
+<body class="min-h-screen bg-gradient-to-br from-emerald-50 via-slate-50 to-white text-slate-800 antialiased">
+    <main class="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-4 py-8">
+        <header class="mb-6 text-center">
+            <div class="mx-auto inline-flex size-12 items-center justify-center rounded-xl bg-emerald-600 text-xl font-bold text-white shadow-sm">
+                K
+            </div>
+            <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900">Koperasi Simpan Pinjam</h1>
+            <p class="mt-1 text-sm text-slate-600">Sistem Manajemen Keuangan &amp; Pinjaman Anggota</p>
+        </header>
 
-    <div class="sm:mx-auto sm:w-full sm:max-w-md">
-        <div class="bg-white py-8 px-6 shadow-sm border border-slate-200 rounded-2xl sm:px-8">
+        <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg shadow-slate-200/60 sm:p-8">
             @if (session('success'))
                 <div class="mb-4 rounded-lg bg-emerald-50 border border-emerald-200 p-3 text-sm text-emerald-800">
                     {{ session('success') }}
@@ -38,7 +38,7 @@
             @endif
 
             @yield('content')
-        </div>
-    </div>
+        </section>
+    </main>
 </body>
 </html>
