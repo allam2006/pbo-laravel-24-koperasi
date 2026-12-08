@@ -1,58 +1,83 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Manajemen Koperasi Simpan Pinjam (`pbo-laravel-24-koperasi`)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web full-stack **Sistem Manajemen Koperasi Simpan Pinjam** berbasis **Laravel** dan **Blade + Tailwind CSS**, dibangun sebagai Tugas Besar Praktikum Pemrograman Berorientasi Objek (PBO) dengan arsitektur bersih (**Thin Controller, Fat Service & Domain Layer**, PSR-12, PHP 8.2+ strict typing).
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Pengurus / Admin (`role:admin`)
+- **Dashboard KPI:** Total anggota aktif, total kas simpanan, total pinjaman beredar, jumlah angsuran jatuh tempo, pengajuan pending terbaru, dan transaksi simpanan terakhir.
+- **CRUD Anggota:** Pencarian (nama/kode/NIK), filter status (`active`/`inactive`), detail profil beserta rekap simpanan dan riwayat pinjaman.
+- **CRUD Simpanan:** Pencatatan simpanan (`pokok`, `wajib`, `sukarela`), filter anggota/jenis/tanggal, validasi minimal simpanan pokok `Rp 100.000`.
+- **Manajemen Pinjaman:** Persetujuan pinjaman dalam `DB::transaction()` yang otomatis menerbitkan jadwal angsuran (`installments`) dan audit trail (`loan_logs`), serta penolakan pinjaman dengan alasan wajib.
+- **Pembayaran Angsuran & Kwitansi:** Kalkulasi otomatis hari keterlambatan dan denda (`0,2%` per hari), perubahan status pinjaman menjadi `paid_off` otomatis saat seluruh cicilan lunas, dan cetak kwitansi pembayaran.
+- **Laporan & Cetak:** Laporan kas simpanan dan pinjaman berdasarkan periode tanggal dengan dukungan `@media print`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Anggota (`role:member`)
+- **Dashboard Anggota:** Rincian simpanan (`pokok`, `wajib`, `sukarela`), plafon pinjaman maksimal (`3× total simpanan`), status pinjaman aktif, dan tagihan angsuran terdekat.
+- **Simulasi Bunga Interaktif:** Perbandingan langsung sisi-ke-sisi antara **Pinjaman Produktif** (bunga efektif/menurun `1,0%/bulan`, admin `1,5%`, tenor `3–36` bulan) dan **Pinjaman Darurat** (bunga flat `0,5%/bulan`, bebas biaya admin `0%`, tenor `1–6` bulan) beserta jadwal cicilan bulanan lengkap.
+- **Pengajuan Pinjaman Online:** Validasi aturan bisnis koperasi melalui `LoanService` & Custom Exceptions.
+- **Riwayat Simpanan & Jadwal Angsuran:** Mutasi simpanan pribadi dan detail jadwal cicilan.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Akun Demo (Seeder)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Semua akun demo menggunakan kata sandi: `password`
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Peran | Email | Keterangan |
+| :--- | :--- | :--- |
+| **Admin / Pengurus** | `admin@koperasi.test` | Akses penuh manajemen koperasi |
+| **Anggota 1** | `budi@koperasi.test` | Memiliki simpanan & 1 pinjaman `approved` |
+| **Anggota 2** | `siti@koperasi.test` | Memiliki simpanan & 1 pinjaman `pending` |
+| **Anggota 3–5** | `andi@koperasi.test`, `dewi@koperasi.test`, `rudi@koperasi.test` | Anggota aktif dengan riwayat simpanan |
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Langkah Instalasi Lokal
 
-```bash
-composer require laravel/boost --dev
+1. **Install dependency PHP:**
+   ```bash
+   composer install
+   ```
+2. **Konfigurasi environment & database:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   *(Secara default `.env` menggunakan SQLite di `database/database.sqlite`)*
+3. **Jalankan migrasi dan seeder:**
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
+4. **Jalankan automated tests:**
+   ```bash
+   php artisan test
+   ```
+5. **Jalankan server lokal:**
+   ```bash
+   php artisan serve
+   ```
+   *(Catatan Windows dengan XAMPP: jika `php` belum ada di `PATH`, gunakan `C:\xampp\php\php.exe artisan serve`)*
 
-php artisan boost:install
-```
+---
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Pemetaan 14 Materi PBO (OOP)
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| No | Materi PBO | Implementasi Class / Interface / Trait | Path File |
+| :-: | :--- | :--- | :--- |
+| 1 | **Class & Object** | `Member`, `Saving`, `Loan`, `Installment`, `LoanLog`, `ProductiveLoan`, `EmergencyLoan` | `app/Models/` & `app/Domain/Loans/` |
+| 2 | **Property & Method** | `LoanProduct`, `LoanCalculatorService`, `LoanService`, `SavingService`, `InstallmentService` | `app/Domain/Loans/LoanProduct.php`, `app/Services/` |
+| 3 | **Encapsulation** | Properti `protected`/`private` (`$principal`, `$tenorMonths`, `$adminFeeRate`) dengan getter/setter bervalidasi | `app/Domain/Loans/LoanProduct.php` |
+| 4 | **Constructor & Destructor** | `__construct()` (validasi argumen) & `__destruct()` (lifecycle debug logging) | `app/Domain/Loans/LoanProduct.php` |
+| 5 | **Inheritance** | `ProductiveLoan extends LoanProduct`, `EmergencyLoan extends LoanProduct` | `app/Domain/Loans/ProductiveLoan.php`, `app/Domain/Loans/EmergencyLoan.php` |
+| 6 | **Polymorphism** | Override `calculateTotalInterest()`, `calculateMonthlyInstallment()`, `generateSchedule()` dengan rumus berbeda | `app/Domain/Loans/ProductiveLoan.php`, `app/Domain/Loans/EmergencyLoan.php` |
+| 7 | **Abstract Class** | `abstract class LoanProduct` dengan abstract method `calculateTotalInterest()` & `getMaxTenor()` | `app/Domain/Loans/LoanProduct.php` |
+| 8 | **Interface** | `interface InstallmentCalculableInterface` | `app/Interfaces/InstallmentCalculableInterface.php` |
+| 9 | **Trait** | `CurrencyFormatterTrait` (`formatRupiah`) & `HasLoanAuditTrait` (`recordLoanAudit`) | `app/Traits/CurrencyFormatterTrait.php`, `app/Traits/HasLoanAuditTrait.php` |
+| 10 | **Static & Final** | `final class CooperativeRule` dengan konstanta & static method `calculateMaxLoanLimit()`, `calculateLateFine()` | `app/Domain/Rules/CooperativeRule.php` |
+| 11 | **Custom Exception** | `LoanLimitExceededException`, `InvalidTenorException`, `UnpaidLoanExistsException` | `app/Exceptions/` |
+| 12 | **Eloquent ORM & Relasi** | `User`, `Member`, `Saving`, `Loan`, `Installment`, `LoanLog` (`hasOne`, `hasMany`, `belongsTo`) | `app/Models/` |
+| 13 | **Service Layer & Factory Pattern** | `LoanProductFactory::make()` & Application Services (`LoanCalculatorService`, `LoanService`, `SavingService`, `InstallmentService`) | `app/Domain/Loans/LoanProductFactory.php`, `app/Services/` |
+| 14 | **Automated Testing** | Unit Tests (`LoanProductTest`, `CooperativeRuleTest`, `LoanServiceExceptionsTest`) & Feature Tests (`AuthAndRoleAccessTest`, `LoanWorkflowTest`) | `tests/Unit/`, `tests/Feature/` |

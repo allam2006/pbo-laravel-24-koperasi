@@ -24,8 +24,7 @@ class LoanController extends Controller
     public function __construct(
         private readonly LoanService $loanService,
         private readonly SavingService $savingService
-    ) {
-    }
+    ) {}
 
     /**
      * Display the authenticated member's loan history.
