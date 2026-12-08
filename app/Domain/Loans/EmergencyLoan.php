@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Domain\Loans;
 
+use App\Exceptions\InvalidTenorException;
 use Carbon\Carbon;
-use InvalidArgumentException;
 
 /**
  * Emergency Loan using flat monthly interest with zero administration fee.
@@ -23,12 +23,12 @@ class EmergencyLoan extends LoanProduct
     /**
      * Create a new EmergencyLoan instance.
      *
-     * @throws InvalidArgumentException If tenor is outside the 1–6 month range.
+     * @throws InvalidTenorException If tenor is outside the 1–6 month range.
      */
     public function __construct(float $principal, int $tenorMonths)
     {
         if ($tenorMonths < self::MIN_TENOR || $tenorMonths > self::MAX_TENOR) {
-            throw new InvalidArgumentException(
+            throw new InvalidTenorException(
                 sprintf('Tenor Pinjaman Darurat harus antara %d hingga %d bulan.', self::MIN_TENOR, self::MAX_TENOR)
             );
         }
