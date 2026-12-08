@@ -3,10 +3,16 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\InstallmentController;
+use App\Http\Controllers\Admin\LoanController as AdminLoanController;
 use App\Http\Controllers\Admin\MemberController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\SavingController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Member\DashboardController as MemberDashboardController;
+use App\Http\Controllers\Member\LoanController as MemberLoanController;
+use App\Http\Controllers\Member\SavingController as MemberSavingController;
+use App\Http\Controllers\Member\SimulationController;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -42,6 +48,16 @@ Route::prefix('admin')
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
         Route::resource('members', MemberController::class);
         Route::resource('savings', SavingController::class)->except(['show']);
+
+        Route::get('/loans', [AdminLoanController::class, 'index'])->name('loans.index');
+        Route::get('/loans/{loan}', [AdminLoanController::class, 'show'])->name('loans.show');
+        Route::post('/loans/{loan}/approve', [AdminLoanController::class, 'approve'])->name('loans.approve');
+        Route::post('/loans/{loan}/reject', [AdminLoanController::class, 'reject'])->name('loans.reject');
+
+        Route::post('/installments/{installment}/pay', [InstallmentController::class, 'pay'])->name('installments.pay');
+        Route::get('/installments/{installment}/receipt', [InstallmentController::class, 'receipt'])->name('installments.receipt');
+
+        Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
     });
 
 Route::prefix('member')
@@ -49,4 +65,10 @@ Route::prefix('member')
     ->middleware(['auth', 'role:member'])
     ->group(function (): void {
         Route::get('/dashboard', [MemberDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/simulations', [SimulationController::class, 'index'])->name('simulations.index');
+        Route::get('/loans', [MemberLoanController::class, 'index'])->name('loans.index');
+        Route::get('/loans/create', [MemberLoanController::class, 'create'])->name('loans.create');
+        Route::post('/loans', [MemberLoanController::class, 'store'])->name('loans.store');
+        Route::get('/loans/{loan}', [MemberLoanController::class, 'show'])->name('loans.show');
+        Route::get('/savings', [MemberSavingController::class, 'index'])->name('savings.index');
     });
