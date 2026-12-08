@@ -20,8 +20,8 @@
 <body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
     <div class="min-h-screen flex flex-col md:flex-row">
         <!-- Sidebar -->
-        <aside class="no-print w-full md:w-64 bg-slate-900 text-slate-100 shrink-0 flex flex-col">
-            <div class="p-5 border-b border-slate-800 flex items-center gap-3">
+        <aside class="no-print flex w-full shrink-0 flex-col bg-slate-900 text-slate-100 md:min-h-screen md:w-64">
+            <div class="flex items-center gap-3 border-b border-slate-800 p-4 sm:p-5">
                 <div class="w-9 h-9 rounded-lg bg-emerald-500 text-white font-bold flex items-center justify-center">
                     K
                 </div>
@@ -33,65 +33,67 @@
                 </div>
             </div>
 
-            <nav class="flex-1 p-4 space-y-1 text-sm">
+            <nav class="grid flex-1 grid-cols-2 gap-2 p-3 text-sm md:block md:space-y-1 md:p-4">
                 @if (auth()->user()->isAdmin())
                     <a href="{{ route('admin.dashboard') }}"
-                       class="block px-3 py-2 rounded-lg transition {{ request()->routeIs('admin.dashboard') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                       class="block rounded-lg px-3 py-2 transition md:w-full {{ request()->routeIs('admin.dashboard') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                         Dashboard Admin
                     </a>
                     <a href="{{ route('admin.members.index') }}"
-                       class="block px-3 py-2 rounded-lg transition {{ request()->routeIs('admin.members.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                       class="block rounded-lg px-3 py-2 transition md:w-full {{ request()->routeIs('admin.members.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                         Data Anggota
                     </a>
                     <a href="{{ route('admin.savings.index') }}"
-                       class="block px-3 py-2 rounded-lg transition {{ request()->routeIs('admin.savings.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                       class="block rounded-lg px-3 py-2 transition md:w-full {{ request()->routeIs('admin.savings.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                         Simpanan Anggota
                     </a>
                     @if (Route::has('admin.loans.index'))
                         <a href="{{ route('admin.loans.index') }}"
-                           class="block px-3 py-2 rounded-lg transition {{ request()->routeIs('admin.loans.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                           class="block rounded-lg px-3 py-2 transition md:w-full {{ request()->routeIs('admin.loans.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                             Manajemen Pinjaman
                         </a>
                     @endif
                     @if (Route::has('admin.reports.index'))
                         <a href="{{ route('admin.reports.index') }}"
-                           class="block px-3 py-2 rounded-lg transition {{ request()->routeIs('admin.reports.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                           class="block rounded-lg px-3 py-2 transition md:w-full {{ request()->routeIs('admin.reports.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                             Laporan &amp; Cetak
                         </a>
                     @endif
                 @else
                     <a href="{{ route('member.dashboard') }}"
-                       class="block px-3 py-2 rounded-lg transition {{ request()->routeIs('member.dashboard') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                       class="block rounded-lg px-3 py-2 transition md:w-full {{ request()->routeIs('member.dashboard') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                         Dashboard Anggota
                     </a>
                     @if (Route::has('member.simulations.index'))
                         <a href="{{ route('member.simulations.index') }}"
-                           class="block px-3 py-2 rounded-lg transition {{ request()->routeIs('member.simulations.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                           class="block rounded-lg px-3 py-2 transition md:w-full {{ request()->routeIs('member.simulations.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                             Simulasi Bunga
                         </a>
                     @endif
                     @if (Route::has('member.loans.index'))
                         <a href="{{ route('member.loans.index') }}"
-                           class="block px-3 py-2 rounded-lg transition {{ request()->routeIs('member.loans.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                           class="block rounded-lg px-3 py-2 transition md:w-full {{ request()->routeIs('member.loans.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                             Pinjaman &amp; Angsuran
                         </a>
                     @endif
                     @if (Route::has('member.savings.index'))
                         <a href="{{ route('member.savings.index') }}"
-                           class="block px-3 py-2 rounded-lg transition {{ request()->routeIs('member.savings.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                           class="block rounded-lg px-3 py-2 transition md:w-full {{ request()->routeIs('member.savings.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                             Riwayat Simpanan
                         </a>
                     @endif
                 @endif
             </nav>
 
-            <div class="p-4 border-t border-slate-800 text-xs">
-                <div class="text-slate-300 font-medium truncate">{{ auth()->user()->name }}</div>
-                <div class="text-slate-400 truncate mb-3">{{ auth()->user()->email }}</div>
-                <form method="POST" action="{{ route('logout') }}">
+            <div class="flex items-center justify-between gap-3 border-t border-slate-800 p-3 text-xs md:block md:p-4">
+                <div class="min-w-0 flex-1 md:mb-3">
+                    <div class="truncate font-medium text-slate-300">{{ auth()->user()->name }}</div>
+                    <div class="truncate text-slate-400">{{ auth()->user()->email }}</div>
+                </div>
+                <form method="POST" action="{{ route('logout') }}" class="shrink-0 md:block">
                     @csrf
                     <button type="submit"
-                            class="w-full py-2 px-3 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white transition text-left font-medium">
+                            class="rounded-lg bg-slate-800 px-3 py-2 text-left font-medium text-slate-200 transition hover:bg-rose-600 hover:text-white md:w-full">
                         Keluar
                     </button>
                 </form>
@@ -100,14 +102,14 @@
 
         <!-- Main Content -->
         <div class="flex-1 flex flex-col min-w-0 print-full">
-            <header class="no-print bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
-                <h1 class="text-lg font-semibold text-slate-900">@yield('header', 'Dashboard')</h1>
+            <header class="no-print flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-6 sm:py-4">
+                <h1 class="text-base font-semibold text-slate-900 sm:text-lg">@yield('header', 'Dashboard')</h1>
                 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium {{ auth()->user()->isAdmin() ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800' }}">
                     {{ auth()->user()->isAdmin() ? 'Pengurus / Admin' : 'Anggota Aktif' }}
                 </span>
             </header>
 
-            <main class="flex-1 p-6 max-w-7xl w-full mx-auto">
+            <main class="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6">
                 @if (session('success'))
                     <div class="no-print mb-5 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800">
                         {{ session('success') }}
