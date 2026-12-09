@@ -39,6 +39,52 @@
         </div>
     </section>
 
+    <div class="mb-8 grid grid-cols-1 gap-5 xl:grid-cols-2">
+        <section aria-labelledby="monthly-savings-heading" class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="mb-5">
+                <h2 id="monthly-savings-heading" class="font-semibold text-slate-900">Tren simpanan bulanan</h2>
+                <p class="mt-1 text-sm text-slate-500">Jumlah simpanan yang masuk selama enam bulan terakhir.</p>
+            </div>
+            <ul class="space-y-4">
+                @foreach ($monthlySavings as $saving)
+                    <li>
+                        <div class="mb-1 flex items-center justify-between gap-3 text-sm">
+                            <span class="font-medium text-slate-700">{{ $saving['label'] }}</span>
+                            <span class="text-right font-semibold text-slate-900">Rp {{ number_format($saving['amount'], 0, ',', '.') }}</span>
+                        </div>
+                        <div aria-hidden="true" class="h-2.5 overflow-hidden rounded-full bg-slate-100">
+                            <div class="h-full rounded-full bg-emerald-500 transition-all" style="width: {{ $saving['percentage'] }}%"></div>
+                        </div>
+                    </li>
+                @endforeach
+            </ul>
+        </section>
+
+        <section aria-labelledby="loan-status-heading" class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="mb-5">
+                <h2 id="loan-status-heading" class="font-semibold text-slate-900">Status pinjaman</h2>
+                <p class="mt-1 text-sm text-slate-500">Perbandingan seluruh pengajuan berdasarkan statusnya.</p>
+            </div>
+            <ul class="space-y-4">
+                @foreach ($loanStatusDistribution as $loanStatus)
+                    <li>
+                        <div class="mb-1 flex items-center justify-between gap-3 text-sm">
+                            <span class="font-medium text-slate-700">{{ $loanStatus['label'] }}</span>
+                            <span class="text-right text-slate-600">
+                                <span class="font-semibold text-slate-900">{{ number_format($loanStatus['count'], 0, ',', '.') }}</span>
+                                <span aria-hidden="true">·</span>
+                                {{ $loanStatus['percentage'] }}%
+                            </span>
+                        </div>
+                        <div aria-hidden="true" class="h-2.5 overflow-hidden rounded-full bg-slate-100">
+                            <div class="h-full rounded-full bg-indigo-500 transition-all" style="width: {{ $loanStatus['percentage'] }}%"></div>
+                        </div>
+                    </li>
+                @endforeach
+            </ul>
+        </section>
+    </div>
+
     <div class="grid grid-cols-1 gap-5 xl:grid-cols-2">
         <section aria-labelledby="pending-loans-heading" class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
