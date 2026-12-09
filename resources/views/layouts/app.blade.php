@@ -18,90 +18,107 @@
     </style>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
-    <div class="min-h-screen flex flex-col md:flex-row">
+    <div class="min-h-screen flex flex-col">
         <!-- Sidebar -->
-        <aside class="no-print flex w-full shrink-0 flex-col bg-slate-900 text-slate-100 md:min-h-screen md:w-64">
-            <div class="flex items-center gap-3 border-b border-slate-800 p-4 sm:p-5">
-                <div class="w-9 h-9 rounded-lg bg-emerald-500 text-white font-bold flex items-center justify-center">
-                    K
-                </div>
-                <div>
-                    <div class="font-semibold text-sm leading-tight">Koperasi Simpan Pinjam</div>
-                    <div class="text-xs text-slate-400">
-                        {{ auth()->user()->isAdmin() ? 'Panel Pengurus' : 'Portal Anggota' }}
+        <aside class="no-print flex w-full shrink-0 flex-col bg-slate-900 text-slate-100">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-800 p-4 sm:p-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-500 text-white font-bold flex items-center justify-center">
+                        K
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm leading-tight">Koperasi Simpan Pinjam</div>
+                        <div class="text-xs text-slate-400">
+                            {{ auth()->user()->isAdmin() ? 'Panel Pengurus' : 'Portal Anggota' }}
+                        </div>
                     </div>
                 </div>
+                <button id="navigation-toggle"
+                        type="button"
+                        class="inline-flex size-10 items-center justify-center rounded-lg text-slate-200 transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                        aria-controls="navigation-panel"
+                        aria-expanded="false"
+                        aria-label="Buka menu navigasi">
+                    <svg id="menu-open-icon" aria-hidden="true" class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="menu-close-icon" aria-hidden="true" class="hidden size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                </button>
             </div>
 
-            <nav class="grid flex-1 grid-cols-2 gap-2 p-3 text-sm md:block md:space-y-1 md:p-4">
-                @if (auth()->user()->isAdmin())
-                    <a href="{{ route('admin.dashboard') }}"
-                       class="block rounded-lg px-3 py-2 transition md:w-full {{ request()->routeIs('admin.dashboard') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                        Dashboard Admin
-                    </a>
-                    <a href="{{ route('admin.members.index') }}"
-                       class="block rounded-lg px-3 py-2 transition md:w-full {{ request()->routeIs('admin.members.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                        Data Anggota
-                    </a>
-                    <a href="{{ route('admin.savings.index') }}"
-                       class="block rounded-lg px-3 py-2 transition md:w-full {{ request()->routeIs('admin.savings.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                        Simpanan Anggota
-                    </a>
-                    @if (Route::has('admin.loans.index'))
-                        <a href="{{ route('admin.loans.index') }}"
-                           class="block rounded-lg px-3 py-2 transition md:w-full {{ request()->routeIs('admin.loans.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                            Manajemen Pinjaman
+            <div id="navigation-panel" class="hidden flex-col">
+                <nav class="flex flex-col gap-1 p-3 text-sm sm:flex-row sm:flex-wrap sm:p-4">
+                    @if (auth()->user()->isAdmin())
+                        <a href="{{ route('admin.dashboard') }}"
+                           class="block rounded-lg px-3 py-2 transition sm:flex-1 {{ request()->routeIs('admin.dashboard') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            Dashboard Admin
                         </a>
-                    @endif
-                    @if (Route::has('admin.reports.index'))
-                        <a href="{{ route('admin.reports.index') }}"
-                           class="block rounded-lg px-3 py-2 transition md:w-full {{ request()->routeIs('admin.reports.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                            Laporan &amp; Cetak
+                        <a href="{{ route('admin.members.index') }}"
+                           class="block rounded-lg px-3 py-2 transition sm:flex-1 {{ request()->routeIs('admin.members.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            Data Anggota
                         </a>
-                    @endif
-                @else
-                    <a href="{{ route('member.dashboard') }}"
-                       class="block rounded-lg px-3 py-2 transition md:w-full {{ request()->routeIs('member.dashboard') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                        Dashboard Anggota
-                    </a>
-                    @if (Route::has('member.simulations.index'))
-                        <a href="{{ route('member.simulations.index') }}"
-                           class="block rounded-lg px-3 py-2 transition md:w-full {{ request()->routeIs('member.simulations.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                            Simulasi Bunga
+                        <a href="{{ route('admin.savings.index') }}"
+                           class="block rounded-lg px-3 py-2 transition sm:flex-1 {{ request()->routeIs('admin.savings.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            Simpanan Anggota
                         </a>
-                    @endif
-                    @if (Route::has('member.loans.index'))
-                        <a href="{{ route('member.loans.index') }}"
-                           class="block rounded-lg px-3 py-2 transition md:w-full {{ request()->routeIs('member.loans.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                            Pinjaman &amp; Angsuran
+                        @if (Route::has('admin.loans.index'))
+                            <a href="{{ route('admin.loans.index') }}"
+                               class="block rounded-lg px-3 py-2 transition sm:flex-1 {{ request()->routeIs('admin.loans.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                                Manajemen Pinjaman
+                            </a>
+                        @endif
+                        @if (Route::has('admin.reports.index'))
+                            <a href="{{ route('admin.reports.index') }}"
+                               class="block rounded-lg px-3 py-2 transition sm:flex-1 {{ request()->routeIs('admin.reports.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                                Laporan &amp; Cetak
+                            </a>
+                        @endif
+                    @else
+                        <a href="{{ route('member.dashboard') }}"
+                           class="block rounded-lg px-3 py-2 transition sm:flex-1 {{ request()->routeIs('member.dashboard') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            Dashboard Anggota
                         </a>
+                        @if (Route::has('member.simulations.index'))
+                            <a href="{{ route('member.simulations.index') }}"
+                               class="block rounded-lg px-3 py-2 transition sm:flex-1 {{ request()->routeIs('member.simulations.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                                Simulasi Bunga
+                            </a>
+                        @endif
+                        @if (Route::has('member.loans.index'))
+                            <a href="{{ route('member.loans.index') }}"
+                               class="block rounded-lg px-3 py-2 transition sm:flex-1 {{ request()->routeIs('member.loans.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                                Pinjaman &amp; Angsuran
+                            </a>
+                        @endif
+                        @if (Route::has('member.savings.index'))
+                            <a href="{{ route('member.savings.index') }}"
+                               class="block rounded-lg px-3 py-2 transition sm:flex-1 {{ request()->routeIs('member.savings.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                                Riwayat Simpanan
+                            </a>
+                        @endif
                     @endif
-                    @if (Route::has('member.savings.index'))
-                        <a href="{{ route('member.savings.index') }}"
-                           class="block rounded-lg px-3 py-2 transition md:w-full {{ request()->routeIs('member.savings.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                            Riwayat Simpanan
-                        </a>
-                    @endif
-                @endif
-            </nav>
+                </nav>
 
-            <div class="flex items-center justify-between gap-3 border-t border-slate-800 p-3 text-xs md:block md:p-4">
-                <div class="min-w-0 flex-1 md:mb-3">
-                    <div class="truncate font-medium text-slate-300">{{ auth()->user()->name }}</div>
-                    <div class="truncate text-slate-400">{{ auth()->user()->email }}</div>
+                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 p-3 text-xs sm:flex-nowrap sm:p-4">
+                    <div class="min-w-0 flex-1">
+                        <div class="truncate font-medium text-slate-300">{{ auth()->user()->name }}</div>
+                        <div class="truncate text-slate-400">{{ auth()->user()->email }}</div>
+                    </div>
+                    <form method="POST" action="{{ route('logout') }}" class="shrink-0">
+                        @csrf
+                        <button type="submit"
+                                class="rounded-lg bg-slate-800 px-3 py-2 text-left font-medium text-slate-200 transition hover:bg-rose-600 hover:text-white">
+                            Keluar
+                        </button>
+                    </form>
                 </div>
-                <form method="POST" action="{{ route('logout') }}" class="shrink-0 md:block">
-                    @csrf
-                    <button type="submit"
-                            class="rounded-lg bg-slate-800 px-3 py-2 text-left font-medium text-slate-200 transition hover:bg-rose-600 hover:text-white md:w-full">
-                        Keluar
-                    </button>
-                </form>
             </div>
         </aside>
 
         <!-- Main Content -->
-        <div class="flex-1 flex flex-col min-w-0 print-full">
+        <div class="flex flex-1 flex-col min-w-0 print-full">
             <header class="no-print flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-6 sm:py-4">
                 <h1 class="text-base font-semibold text-slate-900 sm:text-lg">@yield('header', 'Dashboard')</h1>
                 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium {{ auth()->user()->isAdmin() ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800' }}">
@@ -137,5 +154,21 @@
             </main>
         </div>
     </div>
+    <script>
+        const navigationToggle = document.getElementById('navigation-toggle');
+        const navigationPanel = document.getElementById('navigation-panel');
+        const menuOpenIcon = document.getElementById('menu-open-icon');
+        const menuCloseIcon = document.getElementById('menu-close-icon');
+
+        navigationToggle.addEventListener('click', () => {
+            const isExpanded = navigationToggle.getAttribute('aria-expanded') === 'true';
+
+            navigationToggle.setAttribute('aria-expanded', String(!isExpanded));
+            navigationToggle.setAttribute('aria-label', isExpanded ? 'Buka menu navigasi' : 'Tutup menu navigasi');
+            navigationPanel.classList.toggle('hidden', isExpanded);
+            menuOpenIcon.classList.toggle('hidden', !isExpanded);
+            menuCloseIcon.classList.toggle('hidden', isExpanded);
+        });
+    </script>
 </body>
 </html>
