@@ -18,9 +18,9 @@
     </style>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
-    <div class="min-h-screen flex flex-col">
+    <div class="flex min-h-screen flex-col">
         <!-- Sidebar -->
-        <aside class="no-print flex w-full shrink-0 flex-col bg-slate-900 text-slate-100">
+        <aside class="no-print relative flex w-full shrink-0 flex-col bg-slate-900 text-slate-100">
             <div class="flex items-center justify-between gap-3 border-b border-slate-800 p-4 sm:p-5">
                 <div class="flex items-center gap-3">
                     <div class="w-9 h-9 rounded-lg bg-emerald-500 text-white font-bold flex items-center justify-center">
@@ -48,66 +48,83 @@
                 </button>
             </div>
 
-            <div id="navigation-panel" class="hidden flex-col">
-                <nav class="flex flex-col gap-1 p-3 text-sm sm:flex-row sm:flex-wrap sm:p-4">
+            <button id="navigation-backdrop"
+                    type="button"
+                    class="fixed inset-0 z-40 hidden bg-slate-950/60"
+                    aria-label="Tutup menu navigasi"></button>
+
+            <div id="navigation-panel" class="fixed inset-y-0 right-0 z-50 hidden w-[min(20rem,85vw)] flex-col overflow-y-auto border-l border-slate-700 bg-slate-900 text-slate-100 shadow-2xl">
+                <div class="flex items-center justify-between border-b border-slate-800 px-4 py-4">
+                    <span class="text-sm font-semibold">Menu navigasi</span>
+                    <button id="navigation-close"
+                            type="button"
+                            class="inline-flex size-10 items-center justify-center rounded-lg text-slate-200 transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                            aria-label="Tutup menu navigasi">
+                        <svg aria-hidden="true" class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <nav aria-label="Navigasi utama" class="flex flex-col gap-1 p-3 text-sm sm:p-4">
                     @if (auth()->user()->isAdmin())
                         <a href="{{ route('admin.dashboard') }}"
-                           class="block rounded-lg px-3 py-2 transition sm:flex-1 {{ request()->routeIs('admin.dashboard') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                           class="block rounded-lg px-3 py-2 transition {{ request()->routeIs('admin.dashboard') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                             Dashboard Admin
                         </a>
                         <a href="{{ route('admin.members.index') }}"
-                           class="block rounded-lg px-3 py-2 transition sm:flex-1 {{ request()->routeIs('admin.members.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                           class="block rounded-lg px-3 py-2 transition {{ request()->routeIs('admin.members.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                             Data Anggota
                         </a>
                         <a href="{{ route('admin.savings.index') }}"
-                           class="block rounded-lg px-3 py-2 transition sm:flex-1 {{ request()->routeIs('admin.savings.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                           class="block rounded-lg px-3 py-2 transition {{ request()->routeIs('admin.savings.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                             Simpanan Anggota
                         </a>
                         @if (Route::has('admin.loans.index'))
                             <a href="{{ route('admin.loans.index') }}"
-                               class="block rounded-lg px-3 py-2 transition sm:flex-1 {{ request()->routeIs('admin.loans.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                               class="block rounded-lg px-3 py-2 transition {{ request()->routeIs('admin.loans.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                                 Manajemen Pinjaman
                             </a>
                         @endif
                         @if (Route::has('admin.reports.index'))
                             <a href="{{ route('admin.reports.index') }}"
-                               class="block rounded-lg px-3 py-2 transition sm:flex-1 {{ request()->routeIs('admin.reports.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                               class="block rounded-lg px-3 py-2 transition {{ request()->routeIs('admin.reports.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                                 Laporan &amp; Cetak
                             </a>
                         @endif
                     @else
                         <a href="{{ route('member.dashboard') }}"
-                           class="block rounded-lg px-3 py-2 transition sm:flex-1 {{ request()->routeIs('member.dashboard') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                           class="block rounded-lg px-3 py-2 transition {{ request()->routeIs('member.dashboard') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                             Dashboard Anggota
                         </a>
                         @if (Route::has('member.simulations.index'))
                             <a href="{{ route('member.simulations.index') }}"
-                               class="block rounded-lg px-3 py-2 transition sm:flex-1 {{ request()->routeIs('member.simulations.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                               class="block rounded-lg px-3 py-2 transition {{ request()->routeIs('member.simulations.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                                 Simulasi Bunga
                             </a>
                         @endif
                         @if (Route::has('member.loans.index'))
                             <a href="{{ route('member.loans.index') }}"
-                               class="block rounded-lg px-3 py-2 transition sm:flex-1 {{ request()->routeIs('member.loans.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                               class="block rounded-lg px-3 py-2 transition {{ request()->routeIs('member.loans.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                                 Pinjaman &amp; Angsuran
                             </a>
                         @endif
                         @if (Route::has('member.savings.index'))
                             <a href="{{ route('member.savings.index') }}"
-                               class="block rounded-lg px-3 py-2 transition sm:flex-1 {{ request()->routeIs('member.savings.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                               class="block rounded-lg px-3 py-2 transition {{ request()->routeIs('member.savings.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                                 Riwayat Simpanan
                             </a>
                         @endif
                         @if (Route::has('member.profile.edit'))
                             <a href="{{ route('member.profile.edit') }}"
-                               class="block rounded-lg px-3 py-2 transition sm:flex-1 {{ request()->routeIs('member.profile.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                               class="block rounded-lg px-3 py-2 transition {{ request()->routeIs('member.profile.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                                 Profil Saya
                             </a>
                         @endif
                     @endif
                 </nav>
 
-                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 p-3 text-xs sm:flex-nowrap sm:p-4">
+                <div class="mt-auto flex flex-col items-stretch gap-3 border-t border-slate-800 p-3 text-xs sm:p-4">
                     <div class="min-w-0 flex-1">
                         <div class="truncate font-medium text-slate-300">{{ auth()->user()->name }}</div>
                         <div class="truncate text-slate-400">{{ auth()->user()->email }}</div>
@@ -124,7 +141,7 @@
         </aside>
 
         <!-- Main Content -->
-        <div class="flex flex-1 flex-col min-w-0 print-full">
+        <div class="flex min-w-0 flex-1 flex-col print-full">
             <header class="no-print flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-6 sm:py-4">
                 <h1 class="text-base font-semibold text-slate-900 sm:text-lg">@yield('header', 'Dashboard')</h1>
                 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium {{ auth()->user()->isAdmin() ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800' }}">
@@ -163,17 +180,45 @@
     <script>
         const navigationToggle = document.getElementById('navigation-toggle');
         const navigationPanel = document.getElementById('navigation-panel');
+        const navigationBackdrop = document.getElementById('navigation-backdrop');
+        const navigationClose = document.getElementById('navigation-close');
         const menuOpenIcon = document.getElementById('menu-open-icon');
         const menuCloseIcon = document.getElementById('menu-close-icon');
+
+        const setNavigationExpanded = (isExpanded) => {
+            navigationToggle.setAttribute('aria-expanded', String(isExpanded));
+            navigationToggle.setAttribute('aria-label', isExpanded ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+            navigationPanel.classList.toggle('hidden', !isExpanded);
+            navigationBackdrop.classList.toggle('hidden', !isExpanded);
+            menuOpenIcon.classList.toggle('hidden', isExpanded);
+            menuCloseIcon.classList.toggle('hidden', !isExpanded);
+        };
 
         navigationToggle.addEventListener('click', () => {
             const isExpanded = navigationToggle.getAttribute('aria-expanded') === 'true';
 
-            navigationToggle.setAttribute('aria-expanded', String(!isExpanded));
-            navigationToggle.setAttribute('aria-label', isExpanded ? 'Buka menu navigasi' : 'Tutup menu navigasi');
-            navigationPanel.classList.toggle('hidden', isExpanded);
-            menuOpenIcon.classList.toggle('hidden', !isExpanded);
-            menuCloseIcon.classList.toggle('hidden', isExpanded);
+            setNavigationExpanded(!isExpanded);
+
+            if (!isExpanded) {
+                navigationClose.focus();
+            }
+        });
+
+        navigationClose.addEventListener('click', () => {
+            setNavigationExpanded(false);
+            navigationToggle.focus();
+        });
+
+        navigationBackdrop.addEventListener('click', () => {
+            setNavigationExpanded(false);
+            navigationToggle.focus();
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && navigationToggle.getAttribute('aria-expanded') === 'true') {
+                setNavigationExpanded(false);
+                navigationToggle.focus();
+            }
         });
     </script>
 </body>
