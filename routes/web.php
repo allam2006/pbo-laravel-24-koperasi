@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\SavingController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Member\DashboardController as MemberDashboardController;
 use App\Http\Controllers\Member\LoanController as MemberLoanController;
+use App\Http\Controllers\Member\ProfileController;
 use App\Http\Controllers\Member\SavingController as MemberSavingController;
 use App\Http\Controllers\Member\SimulationController;
 use App\Models\User;
@@ -65,6 +66,8 @@ Route::prefix('member')
     ->middleware(['auth', 'role:member'])
     ->group(function (): void {
         Route::get('/dashboard', [MemberDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+        Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
         Route::get('/simulations', [SimulationController::class, 'index'])->name('simulations.index');
         Route::get('/loans', [MemberLoanController::class, 'index'])->name('loans.index');
         Route::get('/loans/create', [MemberLoanController::class, 'create'])->name('loans.create');

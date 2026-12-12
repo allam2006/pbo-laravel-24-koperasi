@@ -98,6 +98,12 @@
                                 Riwayat Simpanan
                             </a>
                         @endif
+                        @if (Route::has('member.profile.edit'))
+                            <a href="{{ route('member.profile.edit') }}"
+                               class="block rounded-lg px-3 py-2 transition sm:flex-1 {{ request()->routeIs('member.profile.*') ? 'bg-emerald-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                                Profil Saya
+                            </a>
+                        @endif
                     @endif
                 </nav>
 
