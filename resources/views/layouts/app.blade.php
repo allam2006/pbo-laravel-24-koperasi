@@ -53,7 +53,7 @@
                     class="fixed inset-0 z-40 hidden bg-slate-950/60"
                     aria-label="Tutup menu navigasi"></button>
 
-            <div id="navigation-panel" class="fixed inset-y-0 right-0 z-50 hidden w-[min(20rem,85vw)] flex-col overflow-y-auto border-l border-slate-700 bg-slate-900 text-slate-100 shadow-2xl">
+            <div id="navigation-panel" class="fixed inset-y-0 right-0 z-50 hidden w-[min(20rem,85vw)] flex flex-col overflow-y-auto border-l border-slate-700 bg-slate-900 text-slate-100 shadow-2xl">
                 <div class="flex items-center justify-between border-b border-slate-800 px-4 py-4">
                     <span class="text-sm font-semibold">Menu navigasi</span>
                     <button id="navigation-close"
